@@ -1,12 +1,13 @@
 # Weather App
 
-A simple weather app built with React. Select a city from the dropdown and the app shows its current temperature and weather conditions using the OpenWeatherMap API.
+A simple weather app built with React. Type the name of any city and the app shows its current temperature and weather conditions using the OpenWeatherMap API.
 
 ## Features
 
-- City selector (California, Chicago, Seoul, Herat, Kabul, Shanghai, Taipei, Hong Kong, Edinburgh, Panjshir)
+- Search for any city by name (press Enter or click Search)
 - Current temperature in Celsius and a short weather description
-- Loading and error states
+- Country code shown next to the city name to tell same-name cities apart
+- Loading state, "City not found" message and general error handling
 - Styled with Tailwind CSS
 
 ## Tech Stack
@@ -52,24 +53,32 @@ npm run dev
 
 Then open the local URL shown in the terminal (usually `http://localhost:5173`).
 
+## Usage
+
+1. Type a city name in the input field, for example `Tehran`.
+2. Press Enter or click **Search**.
+3. The city name, temperature and weather description appear below.
+
+Tips:
+
+- Use English city names (`Tehran`, not `تهران`).
+- To avoid mix-ups between cities with the same name, add a country code: `Paris,FR` or `London,GB`.
+
 ## Project Structure
 
 ```
 src/
-├── App.jsx            # Main component: city selector and weather display
+├── App.jsx            # Main component: search form and weather display
 └── services/
-    └── api.js         # Axios client and getCurrentWeather function
+    └── api.js         # Axios client and getCurrentWeather(city) function
 ```
 
-## Adding a City
+## How It Works
 
-Add a new object to the `cities` array in `src/App.jsx`:
-
-```javascript
-{ id: "11", name: "City Name", lat: 0.0, lon: 0.0 }
-```
-
-Longitude is negative for the western hemisphere (for example, Chicago is `-87.6298`).
+`getCurrentWeather(city)` in `src/services/api.js` calls the OpenWeatherMap
+`/weather` endpoint with the city name (`q` parameter) and `units=metric`.
+`App.jsx` keeps the input, loading, error and weather data in React state and
+renders them.
 
 ## Build for Production
 

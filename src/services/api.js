@@ -6,11 +6,10 @@ const client = axios.create({
   baseURL: "https://api.openweathermap.org/data/2.5",
 });
 
-async function getCurrentWeather({ lat, lon }) {
+async function getCurrentWeather(city) {
   const response = await client.get("/weather", {
     params: {
-      lat,
-      lon,
+      q: city,
       appid: APIKey,
       units: "metric",
     },
