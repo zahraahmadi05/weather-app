@@ -1,16 +1,84 @@
-# React + Vite
+# Weather App
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple weather app built with React. Select a city from the dropdown and the app shows its current temperature and weather conditions using the OpenWeatherMap API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- City selector (California, Chicago, Seoul, Herat, Kabul, Shanghai, Taipei, Hong Kong, Edinburgh, Panjshir)
+- Current temperature in Celsius and a short weather description
+- Loading and error states
+- Styled with Tailwind CSS
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Axios](https://axios-http.com/)
+- [OpenWeatherMap API](https://openweathermap.org/current)
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/USERNAME/weather-app.git
+cd weather-app
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up your API key
+
+Create a free account on [OpenWeatherMap](https://openweathermap.org/api) and generate an API key.
+
+Create a `.env` file in the project root:
+
+```
+VITE_WEATHER_API_KEY=your_api_key_here
+```
+
+> The `.env` file is listed in `.gitignore`, so your key will not be committed.
+
+### 4. Run the app
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+## Project Structure
+
+```
+src/
+├── App.jsx            # Main component: city selector and weather display
+└── services/
+    └── api.js         # Axios client and getCurrentWeather function
+```
+
+## Adding a City
+
+Add a new object to the `cities` array in `src/App.jsx`:
+
+```javascript
+{ id: "11", name: "City Name", lat: 0.0, lon: 0.0 }
+```
+
+Longitude is negative for the western hemisphere (for example, Chicago is `-87.6298`).
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+When deploying (Vercel, Netlify, etc.), add `VITE_WEATHER_API_KEY` to the service's environment variables.
+
+## License
+
+MIT
